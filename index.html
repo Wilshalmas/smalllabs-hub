@@ -127,6 +127,41 @@
     letter-spacing:-0.02em;
     margin-bottom:20px;
   }
+  .hero-title{ cursor:pointer; display:inline-flex; align-items:baseline; gap:10px; }
+  .hero-title:hover{ opacity:0.9; }
+  .hero-title-arrow{
+    font-size:24px;
+    color:var(--text-faint);
+    transition:transform 0.2s ease;
+    display:inline-block;
+  }
+  .hero-title[aria-expanded="true"] .hero-title-arrow{ transform:rotate(180deg); }
+  .hero-detail{ margin:-8px 0 22px; }
+  .hero-detail-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .hero-detail-list li{
+    font-size:14px;
+    color:var(--text-soft);
+    padding-left:18px;
+    position:relative;
+    max-width:46ch;
+  }
+  .hero-detail-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:8px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--signal);
+  }
   .hero p{
     color:var(--text-soft);
     font-size:16px;
@@ -241,10 +276,20 @@
     <div class="hero">
       <div class="hero-watermark">001</div>
       <div class="hero-content">
-        <div class="hero-eyebrow"><span class="dot"></span>VEIKIA DABAR</div>
-        <h1>Biudžeto knyga.</h1>
+        <div class="hero-eyebrow"><span class="dot"></span>KURIAMA</div>
+        <h1 class="hero-title" id="biudzetas-title" role="button" tabindex="0" aria-expanded="false" aria-controls="biudzetas-detail" onclick="perjungtiAprasyma()">Biudžeto knyga <span class="hero-title-arrow" id="biudzetas-arrow">▾</span></h1>
         <p>Asmeninių finansų sekimas vienoje vietoje — pajamos, išlaidos, investicijų portfelis ir grynoji vertė. Veikia neprisijungus, be jokių reklamų.</p>
-        <a class="hero-cta" href="#">Įsidiegti →</a>
+        <div class="hero-detail" id="biudzetas-detail" style="display:none;">
+          <ul class="hero-detail-list">
+            <li>Išlaidų ir pajamų sekimas su kategorijomis — matai, kur realiai keliauja pinigai</li>
+            <li>Investicijų portfelio stebėjimas ir grynosios vertės grafikas laike</li>
+            <li>Biudžetų nustatymas kategorijoms su viršijimo įspėjimais</li>
+            <li>Pasikartojančios išlaidos ir pajamos (nuoma, atlyginimas ir pan.) — pridedamos automatiškai</li>
+            <li>Veikia visiškai neprisijungus prie interneto, duomenys lieka tik tavo įrenginyje</li>
+            <li>Jokių reklamų, jokio sekimo, jokio duomenų pardavimo</li>
+          </ul>
+        </div>
+        <span class="hero-cta" style="background:transparent;border:1px solid var(--line);color:var(--text-soft);cursor:default;">Netrukus</span>
       </div>
       <div class="phone">
         <div class="phone-screen">
@@ -322,5 +367,17 @@
     </footer>
   </div>
 
+  <script>
+    function perjungtiAprasyma() {
+      const detail = document.getElementById("biudzetas-detail");
+      const title = document.getElementById("biudzetas-title");
+      const rodoma = detail.style.display !== "none";
+      detail.style.display = rodoma ? "none" : "block";
+      title.setAttribute("aria-expanded", String(!rodoma));
+    }
+    document.getElementById("biudzetas-title").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); perjungtiAprasyma(); }
+    });
+  </script>
 </body>
 </html>
