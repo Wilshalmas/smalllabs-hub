@@ -4,7 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>smalllabs — mažos programėlės, kuriamos po vieną</title>
+<title>smalllabs.lt — Biudžeto knyga ir kitos programėlės</title>
+<meta name="description" content="smalllabs.lt — lietuviškos, be reklamų programėlės. Biudžeto knyga: asmeninių išlaidų, investicijų ir taupymo tikslų sekimas. Kuriama vieno žmogaus.">
+<link rel="canonical" href="https://smalllabs.lt/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smalllabs.lt/">
+<meta property="og:title" content="smalllabs.lt — Biudžeto knyga ir kitos programėlės">
+<meta property="og:description" content="Lietuviškos, be reklamų programėlės. Biudžeto knyga: asmeninių išlaidų, investicijų ir taupymo tikslų sekimas.">
+<meta property="og:locale" content="lt_LT">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="smalllabs.lt — Biudžeto knyga ir kitos programėlės">
+<meta name="twitter:description" content="Lietuviškos, be reklamų programėlės. Biudžeto knyga: asmeninių išlaidų, investicijų ir taupymo tikslų sekimas.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "smalllabs.lt",
+  "url": "https://smalllabs.lt/",
+  "description": "Lietuviškos, be reklamų programėlės. Biudžeto knyga: asmeninių išlaidų, investicijų ir taupymo tikslų sekimas.",
+  "inLanguage": "lt"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -309,7 +330,7 @@
 
     <nav>
       <div class="logo">
-        <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+        <svg class="logo-mark" viewBox="0 0 32 32" fill="none" role="img" aria-label="smalllabs logotipas">
           <path d="M13 4h6" stroke="#46D3A6" stroke-width="2" stroke-linecap="round"/>
           <path d="M14 4v7.5L7.5 23.5A3 3 0 0 0 10.2 28h11.6a3 3 0 0 0 2.7-4.5L18 11.5V4" stroke="#EDEEEA" stroke-width="2" stroke-linejoin="round"/>
           <circle cx="16" cy="21" r="2" fill="#46D3A6"/>
@@ -317,97 +338,21 @@
         </svg>
         <span class="logo-word">small<span>labs</span></span>
       </div>
-      <div id="auth-area">
-        <div id="auth-loading" class="nav-terminal"><span class="prompt">guest@smalllabs</span> ~ %</div>
+      <div style="display:flex;align-items:center;gap:18px;">
+        <a href="/apps" style="font-family:var(--mono);font-size:12.5px;color:var(--text-soft);">Programėlės</a>
+        <div id="auth-area">
+          <div id="auth-loading" class="nav-terminal"><span class="prompt">guest@smalllabs</span> ~ %</div>
+        </div>
       </div>
     </nav>
 
-    <div class="hero">
+    <div class="hero" style="grid-template-columns:1fr;">
       <div class="hero-watermark">001</div>
       <div class="hero-content">
-        <div class="hero-eyebrow"><span class="dot"></span>KURIAMA</div>
-        <h1 class="hero-title" id="biudzetas-title" role="button" tabindex="0" aria-expanded="false" aria-controls="biudzetas-detail" onclick="perjungtiAprasyma()">Biudžeto knyga <span class="hero-title-arrow" id="biudzetas-arrow">▾</span></h1>
-        <p>Asmeninių finansų sekimas vienoje vietoje — pajamos, išlaidos, investicijų portfelis ir grynoji vertė. Veikia neprisijungus, be jokių reklamų.</p>
-        <div class="hero-detail" id="biudzetas-detail" style="display:none;">
-          <ul class="hero-detail-list">
-            <li>Išlaidų ir pajamų sekimas su kategorijomis — matai, kur realiai keliauja pinigai</li>
-            <li>Investicijų portfelio stebėjimas ir grynosios vertės grafikas laike</li>
-            <li>Biudžetų nustatymas kategorijoms su viršijimo įspėjimais</li>
-            <li>Pasikartojančios išlaidos ir pajamos (nuoma, atlyginimas ir pan.) — pridedamos automatiškai</li>
-            <li>Veikia visiškai neprisijungus prie interneto, duomenys lieka tik tavo įrenginyje</li>
-            <li>Jokių reklamų, jokio sekimo, jokio duomenų pardavimo</li>
-          </ul>
-        </div>
-        <span class="hero-cta" id="hero-cta" style="background:transparent;border:1px solid var(--line);color:var(--text-soft);cursor:default;">Netrukus</span>
-      </div>
-      <div class="phone">
-        <div class="phone-screen">
-          <div class="phone-row-top">
-            <span class="phone-label">BIUDŽETAS</span>
-            <span class="phone-dot"></span>
-          </div>
-          <div class="phone-balance-label">GRYNOJI VERTĖ</div>
-          <div class="phone-balance">12 480 €</div>
-          <div class="phone-bars">
-            <i style="height:60%"></i>
-            <i style="height:35%"></i>
-            <i style="height:80%"></i>
-            <i style="height:45%"></i>
-            <i style="height:70%"></i>
-          </div>
-          <div class="phone-row"><span>Maistas</span><span>−184 €</span></div>
-          <div class="phone-row"><span>Investicijos</span><span>+300 €</span></div>
-          <div class="phone-row"><span>Būstas</span><span>−420 €</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="log">
-      <div class="log-heading">// laboratorijoje ir suplanuota</div>
-
-      <div class="log-row">
-        <span class="p">$</span>
-        <div>
-          <span class="name">virtuves-planuoklis</span>
-          <div class="log-desc">Savaitės valgiaraštis ir automatinis pirkinių sąrašas</div>
-        </div>
-        <span class="log-status lab">laboratorijoje</span>
-      </div>
-
-      <div class="log-row">
-        <span class="p">$</span>
-        <div>
-          <span class="name">prekybos-zaidimas</span>
-          <div class="log-desc">Investavimo simuliatorius be tikros finansinės rizikos</div>
-        </div>
-        <span class="log-status">suplanuota</span>
-      </div>
-
-      <div class="log-row">
-        <span class="p">$</span>
-        <div>
-          <span class="name">verslo-abc</span>
-          <div class="log-desc">LT individualios veiklos ir mokesčių pagrindų mokymasis</div>
-        </div>
-        <span class="log-status">suplanuota</span>
-      </div>
-
-      <div class="log-row">
-        <span class="p">$</span>
-        <div>
-          <span class="name">uzduociu-valdiklis</span>
-          <div class="log-desc">Lengvas CRM klientams ir terminams tvarkyti</div>
-        </div>
-        <span class="log-status">suplanuota</span>
-      </div>
-
-      <div class="log-row">
-        <span class="p">$</span>
-        <div>
-          <span class="name">prompt-mokykla</span>
-          <div class="log-desc">Praktinis AI užklausų rašymo kursas žingsnis po žingsnio</div>
-        </div>
-        <span class="log-status">suplanuota</span>
+        <div class="hero-eyebrow"><span class="dot"></span>VIENAS ŽMOGUS, KELIOS PROGRAMĖLĖS</div>
+        <h1 style="font-family:var(--sans);font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px;">small<span style="color:var(--signal);">labs</span></h1>
+        <p style="max-width:52ch;">Mažos, kruopščiai padarytos programėlės — kuriamos po vieną, be reklamų, be sekimo, be duomenų pardavimo. Kiekviena skirta konkrečiai, kasdienei problemai.</p>
+        <a href="/apps" class="hero-cta" style="margin-top:22px;">Peržiūrėti programėles →</a>
       </div>
     </div>
 
@@ -417,22 +362,12 @@
   </div>
 
   <script>
-    function perjungtiAprasyma() {
-      const detail = document.getElementById("biudzetas-detail");
-      const title = document.getElementById("biudzetas-title");
-      const rodoma = detail.style.display !== "none";
-      detail.style.display = rodoma ? "none" : "block";
-      title.setAttribute("aria-expanded", String(!rodoma));
-    }
-    document.getElementById("biudzetas-title").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); perjungtiAprasyma(); }
-    });
-
-    // --- Prisijungimas (registracijos siame puslapyje nera - tik per programele) ---
+    // --- Prisijungimas ir registracija (dabar cia, ne programeleje) ---
     const API_BASE = "https://api.smalllabs.lt";
     const APP_URL = "https://biudzetas.smalllabs.lt";
     const authArea = document.getElementById("auth-area");
     const heroCta = document.getElementById("hero-cta");
+    let authRezimas = "login"; // "login" arba "register"
 
     function irasytiAuthKlaida(msg) {
       const el = document.getElementById("auth-error");
@@ -441,29 +376,40 @@
       el.style.display = "block";
     }
 
-    function pieshtiNeprisijunge() {
+    function pieshtiAuthForma() {
+      const registruojama = authRezimas === "register";
       authArea.innerHTML = `
-        <button type="button" class="auth-trigger" id="auth-open-panel">Prisijungti</button>
+        <button type="button" class="auth-trigger" id="auth-open-panel">${registruojama ? "Registruotis" : "Prisijungti"}</button>
         <div class="auth-panel" id="auth-panel" style="display:none;">
           <div class="auth-error" id="auth-error"></div>
           <input id="auth-email" type="email" placeholder="El. paštas" autocomplete="username">
-          <input id="auth-password" type="password" placeholder="Slaptažodis" autocomplete="current-password">
-          <button type="button" class="auth-submit" id="auth-submit">Prisijungti</button>
-          <div class="auth-hint">Neturi paskyros? <a href="${APP_URL}">Susikurk ją programėlėje</a>.</div>
+          <input id="auth-password" type="password" placeholder="Slaptažodis" autocomplete="${registruojama ? 'new-password' : 'current-password'}">
+          ${registruojama ? `<input id="auth-password2" type="password" placeholder="Pakartok slaptažodį" autocomplete="new-password">` : ""}
+          <button type="button" class="auth-submit" id="auth-submit">${registruojama ? "Susikurti paskyrą" : "Prisijungti"}</button>
+          <div class="auth-hint">
+            ${registruojama ? 'Jau turi paskyrą?' : 'Neturi paskyros?'}
+            <a href="#" id="auth-switch">${registruojama ? "Prisijunk" : "Susikurk"}</a>
+          </div>
         </div>
       `;
       const panel = document.getElementById("auth-panel");
       document.getElementById("auth-open-panel").addEventListener("click", () => {
         panel.style.display = panel.style.display === "none" ? "block" : "none";
       });
-      document.getElementById("auth-submit").addEventListener("click", prisijungti);
-      document.getElementById("auth-password").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") prisijungti();
+      document.getElementById("auth-submit").addEventListener("click", registruojama ? registruotis : prisijungti);
+      document.getElementById("auth-switch").addEventListener("click", (e) => {
+        e.preventDefault();
+        authRezimas = registruojama ? "login" : "register";
+        pieshtiAuthForma();
+        document.getElementById("auth-panel").style.display = "block";
       });
       document.addEventListener("click", (e) => {
         if (!authArea.contains(e.target)) panel.style.display = "none";
       });
-      // "Netrukus" lieka hero dalyje - programele dar nera vieso paleidimo, kol neprisijunges
+    }
+    function pieshtiNeprisijunge() {
+      authRezimas = "login";
+      pieshtiAuthForma();
     }
 
     function pieshtiPrisijunge(vartotojas) {
@@ -499,6 +445,27 @@
         const data = await res.json();
         if (!res.ok) { irasytiAuthKlaida(data.klaida || "Nepavyko prisijungti."); return; }
         pieshtiPrisijunge(data.vartotojas);
+      } catch (_) {
+        irasytiAuthKlaida("Nepavyko susisiekti su serveriu.");
+      }
+    }
+
+    async function registruotis() {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const password2 = document.getElementById("auth-password2").value;
+      if (!email || !password) { irasytiAuthKlaida("Įvesk el. paštą ir slaptažodį."); return; }
+      if (password.length < 8) { irasytiAuthKlaida("Slaptažodis turi būti bent 8 simbolių."); return; }
+      if (password !== password2) { irasytiAuthKlaida("Slaptažodžiai nesutampa."); return; }
+      try {
+        const res = await fetch(`${API_BASE}/api/register`, {
+          method: "POST", credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) { irasytiAuthKlaida(data.klaida || "Nepavyko susikurti paskyros."); return; }
+        await prisijungti();
       } catch (_) {
         irasytiAuthKlaida("Nepavyko susisiekti su serveriu.");
       }
